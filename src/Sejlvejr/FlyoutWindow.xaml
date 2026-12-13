@@ -1,0 +1,121 @@
+<Window x:Class="Sejlvejr.FlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sejlvejr" Width="384" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" ShowActivated="True"
+        FontFamily="{StaticResource TextFont}" FontSize="13"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Grid Margin="12">
+    <!-- The shadow sits on its own layer so the text above it stays crisp. -->
+    <Border CornerRadius="8" Background="{DynamicResource Surface}">
+      <Border.Effect>
+        <DropShadowEffect BlurRadius="24" ShadowDepth="4" Direction="270" Opacity="0.24" Color="Black" />
+      </Border.Effect>
+    </Border>
+    <Border CornerRadius="8" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1">
+      <StackPanel Margin="20,16,20,10">
+
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock x:Name="HarbourText" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis" />
+          <TextBlock x:Name="UpdatedText" Grid.Column="1" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="12,0,0,0" />
+        </Grid>
+
+        <Grid Margin="0,14,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid Width="76" Height="76" VerticalAlignment="Center">
+            <Ellipse Stroke="{DynamicResource Stroke}" StrokeThickness="2" />
+            <TextBlock Text="N" FontSize="9" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"
+                       HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,4,0,0" />
+            <!-- The arrow points the way the wind blows, so it is turned 180° from "from"-direction. -->
+            <Path x:Name="WindArrow" Data="M 12,0 L 24,30 L 12,23 L 0,30 Z" Fill="{DynamicResource Accent}"
+                  HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+              <Path.RenderTransform>
+                <RotateTransform x:Name="ArrowRotation" Angle="0" />
+              </Path.RenderTransform>
+            </Path>
+          </Grid>
+          <StackPanel Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock x:Name="WindValue" Text="–" FontSize="46" FontWeight="Light" FontFamily="{StaticResource DisplayFont}"
+                         Foreground="{DynamicResource TextPrimary}" />
+              <TextBlock Text="m/s" FontSize="16" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Bottom" Margin="6,0,0,11" />
+            </StackPanel>
+            <TextBlock x:Name="WindDetail" Style="{StaticResource Label}" FontSize="13" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" />
+            <TextBlock x:Name="WindSource" Style="{StaticResource Sub}" />
+          </StackPanel>
+        </Grid>
+
+        <Border Margin="0,14,0,0" CornerRadius="6" Background="{DynamicResource StatusBack}" Padding="12,8">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Ellipse Width="8" Height="8" Fill="{DynamicResource StatusBrush}" VerticalAlignment="Center" />
+            <TextBlock x:Name="StatusText" Grid.Column="1" Margin="10,0,0,0" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" />
+          </Grid>
+        </Border>
+
+        <UniformGrid Columns="2" Margin="-4,10,-4,0">
+          <Border Style="{StaticResource Tile}">
+            <StackPanel>
+              <TextBlock Text="Vindstød" Style="{StaticResource Label}" />
+              <TextBlock x:Name="GustValue" Text="–" Style="{StaticResource Value}" />
+              <TextBlock x:Name="GustSub" Style="{StaticResource Sub}" />
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Tile}">
+            <StackPanel>
+              <TextBlock Text="Temperatur" Style="{StaticResource Label}" />
+              <TextBlock x:Name="TempValue" Text="–" Style="{StaticResource Value}" />
+              <TextBlock x:Name="TempSub" Style="{StaticResource Sub}" />
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Tile}">
+            <StackPanel>
+              <TextBlock Text="Vandstand" Style="{StaticResource Label}" />
+              <TextBlock x:Name="WaterValue" Text="–" Style="{StaticResource Value}" />
+              <TextBlock x:Name="WaterSub" Style="{StaticResource Sub}" />
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Tile}">
+            <StackPanel>
+              <TextBlock Text="Bølger" Style="{StaticResource Label}" />
+              <TextBlock x:Name="WaveValue" Text="–" Style="{StaticResource Value}" />
+              <TextBlock x:Name="WaveSub" Style="{StaticResource Sub}" />
+            </StackPanel>
+          </Border>
+        </UniformGrid>
+
+        <TextBlock Text="Vind og stød de næste 12 timer" Style="{StaticResource SectionTitle}" />
+        <Canvas x:Name="Chart" Width="320" Height="76" HorizontalAlignment="Left" />
+
+        <TextBlock Text="Sejlvindue" Style="{StaticResource SectionTitle}" />
+        <TextBlock x:Name="WindowText" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" />
+
+        <TextBlock x:Name="WarningsTitle" Text="Advarsler" Style="{StaticResource SectionTitle}" />
+        <StackPanel x:Name="WarningsPanel" />
+
+        <Border Height="1" Background="{DynamicResource Stroke}" Margin="0,14,0,6" />
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock x:Name="SourceText" Style="{StaticResource Sub}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <Button Grid.Column="1" Content="Opdatér" Style="{StaticResource FlatButton}" Click="OnRefreshClick" />
+          <Button Grid.Column="2" Content="Indstillinger" Style="{StaticResource FlatButton}" Click="OnSettingsClick" />
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
