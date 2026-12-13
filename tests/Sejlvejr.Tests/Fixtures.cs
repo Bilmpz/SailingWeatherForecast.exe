@@ -160,6 +160,13 @@ internal static class Fixtures
         }
         """;
 
+    /// <summary>A test message right at the harbour, as a test server sends them. Must never be shown.</summary>
+    public const string TestOnly = """
+        {"shortId":"NM-1111-26","mainType":"NM",
+         "descs":[{"lang":"da","title":"[TEST DATA - NOT FOR NAVIGATION] Danmark. Sundet. Kabelarbejde."}],
+         "parts":[{"geometry":{"type":"Point","coordinates":[12.59,56.01]}}]}
+        """;
+
     public const string Far = """
         {"shortId":"NM-001-26","mainType":"NM","descs":[{"lang":"da","title":"Langt væk"}],
          "parts":[{"geometry":{"type":"Point","coordinates":[8.4,55.5]}}]}

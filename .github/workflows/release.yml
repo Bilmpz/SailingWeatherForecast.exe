@@ -24,3 +24,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create ${{ github.ref_name }} publish/sejlvejr.exe --title "Sejlvejr ${{ github.ref_name }}" --notes "Hent sejlvejr.exe og dobbeltklik. Kræver Windows 10 eller 11 og intet andet."
+      - name: Udgiv releasen
+        # gh kan efterlade releasen som kladde, når filen uploades; gør den offentlig.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit ${{ github.ref_name }} --draft=false --latest

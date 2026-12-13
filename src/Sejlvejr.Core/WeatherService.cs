@@ -5,7 +5,11 @@ public sealed class WeatherService
 {
     public const int ForecastHours = 36;
     public const double MaxSeaOffsetKm = 15;
-    public const double MaxStationKm = 20;
+    /// <summary>
+    /// A measuring station counts as "at the harbour" only this close. Further off (an inland station
+    /// such as Sjælsmark) the wind is different, so DMI's model for the harbour's own position is used instead.
+    /// </summary>
+    public const double MaxStationKm = 5;
 
     private const string WeatherCollection = "harmonie_dini_sf";
     private static readonly string[] WeatherParameters = { "wind-speed-10m", "wind-dir-10m", "gust-wind-speed-10m", "temperature-2m" };

@@ -83,7 +83,7 @@ public partial class FlyoutWindow : Window
             WindDetail.Text = $"{direction}{Format.Num(Units.ToKnots(current.WindMs))} knob · {Units.Beaufort(current.WindMs)} Bft, {Units.BeaufortName(current.WindMs)}";
             WindSource.Text = current.Source == ConditionSource.Measured
                 ? $"Målt ved {current.StationName} kl. {Format.Clock(current.ValidAt, zone)}"
-                : $"DMI-prognose for kl. {Format.Clock(current.ValidAt, zone)}";
+                : $"DMI-model for {settings.HarbourName} kl. {Format.Clock(current.ValidAt, zone)}";
             WindArrow.Visibility = current.WindDir is null ? Visibility.Hidden : Visibility.Visible;
             ArrowRotation.Angle = ((current.WindDir ?? 0) + 180) % 360;
         }

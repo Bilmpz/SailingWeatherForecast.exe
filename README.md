@@ -2,7 +2,7 @@
 
 Et lille ikon ved uret i Windows, der viser vinden ved din havn lige nu.
 
-Version 1.0.0 · Windows 10 og 11 · data fra DMI og Niord · ingen konto, ingen API-nøgler
+Version 1.0.1 · Windows 10 og 11 · data fra DMI og Niord · ingen konto, ingen API-nøgler
 
 ## Hvad den gør
 
