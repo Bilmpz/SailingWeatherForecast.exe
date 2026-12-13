@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(SejlvejrTfm)-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- WPF and Windows Forms share type names (Application, Color …), so every file names its usings itself. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>sejlvejr</AssemblyName>
+    <RootNamespace>Sejlvejr</RootNamespace>
+    <AssemblyTitle>Sejlvejr</AssemblyTitle>
+    <Description>Sejlvejr ved uret</Description>
+    <ApplicationIcon>..\..\assets\sejlvejr.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>da</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sejlvejr.Core\Sejlvejr.Core.csproj" />
+  </ItemGroup>
+</Project>

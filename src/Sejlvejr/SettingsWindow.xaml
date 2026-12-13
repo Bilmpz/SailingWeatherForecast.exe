@@ -1,0 +1,92 @@
+<Window x:Class="Sejlvejr.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sejlvejr – indstillinger" Width="440" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen" ShowInTaskbar="True"
+        Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+        FontFamily="{StaticResource TextFont}" FontSize="13" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style x:Key="FieldLabel" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Margin" Value="0,10,0,4" />
+    </Style>
+  </Window.Resources>
+  <StackPanel Margin="24,16,24,20">
+    <TextBlock Text="Havn" FontSize="16" FontWeight="SemiBold" />
+    <TextBlock Text="Vælg en havn eller skriv din egen position." Style="{StaticResource FieldLabel}" Margin="0,2,0,0" />
+
+    <TextBlock Text="Forudindstillet" Style="{StaticResource FieldLabel}" />
+    <ComboBox x:Name="PresetBox" Padding="8,5" />
+
+    <TextBlock Text="Navn" Style="{StaticResource FieldLabel}" />
+    <TextBox x:Name="NameBox" />
+
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="12" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Text="Breddegrad (°N)" Style="{StaticResource FieldLabel}" />
+        <TextBox x:Name="LatBox" />
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <TextBlock Text="Længdegrad (°Ø)" Style="{StaticResource FieldLabel}" />
+        <TextBox x:Name="LonBox" />
+      </StackPanel>
+    </Grid>
+
+    <TextBlock Text="Dine grænser" FontSize="16" FontWeight="SemiBold" Margin="0,22,0,0" />
+    <TextBlock Text="Ikonet bliver rødt, når en af dem overskrides." Style="{StaticResource FieldLabel}" Margin="0,2,0,0" />
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="12" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="12" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Text="Vind (m/s)" Style="{StaticResource FieldLabel}" />
+        <TextBox x:Name="WindBox" />
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <TextBlock Text="Vindstød (m/s)" Style="{StaticResource FieldLabel}" />
+        <TextBox x:Name="GustBox" />
+      </StackPanel>
+      <StackPanel Grid.Column="4">
+        <TextBlock Text="Bølger (m)" Style="{StaticResource FieldLabel}" />
+        <TextBox x:Name="WaveBox" />
+      </StackPanel>
+    </Grid>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="12" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Text="Sejlvindue mindst (timer)" Style="{StaticResource FieldLabel}" />
+        <TextBox x:Name="HoursBox" />
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <TextBlock Text="Advarsler inden for (km)" Style="{StaticResource FieldLabel}" />
+        <TextBox x:Name="RadiusBox" />
+      </StackPanel>
+    </Grid>
+
+    <TextBlock Text="Besked fra Windows" FontSize="16" FontWeight="SemiBold" Margin="0,22,0,6" />
+    <CheckBox x:Name="NotifyWindowsBox" Content="Når der åbner sig et sejlvindue" />
+    <CheckBox x:Name="NotifyWarningsBox" Content="Når der kommer en ny advarsel i nærheden" />
+    <CheckBox x:Name="AutostartBox" Content="Start Sejlvejr med Windows" Margin="0,12,0,4" />
+
+    <TextBlock x:Name="ErrorText" Foreground="#FFC42B1C" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed" />
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+      <Button Content="Annullér" Style="{StaticResource FlatButton}" Click="OnCancel" IsCancel="True" Margin="0,0,8,0" />
+      <Button Content="Gem" Style="{StaticResource AccentButton}" Click="OnSave" IsDefault="True" />
+    </StackPanel>
+  </StackPanel>
+</Window>
