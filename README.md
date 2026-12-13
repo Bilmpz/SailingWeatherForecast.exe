@@ -1,4 +1,4 @@
-# sejlvejr.exe
+# SailingWeatherForecast.exe
 
 Et lille ikon ved uret i Windows, der viser vinden ved din havn lige nu.
 
