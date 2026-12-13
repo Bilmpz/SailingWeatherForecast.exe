@@ -2,7 +2,7 @@
   <PropertyGroup>
     <!-- Én fælles .NET-version for hele løsningen. -->
     <SejlvejrTfm>net8.0</SejlvejrTfm>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>Bilmpz</Authors>
     <Company>Bilmpz</Company>
     <Product>Sejlvejr</Product>

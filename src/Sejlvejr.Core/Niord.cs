@@ -4,12 +4,12 @@ using System.Text.RegularExpressions;
 namespace Sejlvejr.Core;
 
 /// <summary>
-/// Niord is the Danish system for navigational warnings (NW) and Notices to Mariners (NM).
-/// The second address is the one it was published under earlier, kept as a fallback.
+/// Niord is the Danish system for navigational warnings (NW) and Notices to Mariners (NM),
+/// read from the Danish Maritime Authority's public address. Test messages are never shown.
 /// </summary>
 public sealed class NiordClient
 {
-    public static readonly IReadOnlyList<string> Bases = new[] { "https://niord.brs2.dk", "https://nautiskinformation.soefartsstyrelsen.dk" };
+    public static readonly IReadOnlyList<string> Bases = new[] { "https://nautiskinformation.soefartsstyrelsen.dk" };
     private const string SourceName = "Niord";
     private const string MessagesPath = "/rest/public/v1/messages";
     private static readonly Regex Tags = new("<[^>]*>", RegexOptions.Compiled);
@@ -70,6 +70,11 @@ public sealed class NiordClient
             raw.Time("publishDateFrom") ?? raw.Time("created"));
     }
 
+    /// <summary>True for messages marked as test data ("[TEST DATA - NOT FOR NAVIGATION]").</summary>
+    public static bool IsTestData(Notice notice) =>
+        notice.Title.Contains("TEST DATA", StringComparison.OrdinalIgnoreCase)
+        || notice.Title.Contains("NOT FOR NAVIGATION", StringComparison.OrdinalIgnoreCase);
+
     /// <summary>Active warnings and notices with a position inside the radius, nearest first.</summary>
     public async Task<IReadOnlyList<Notice>> NoticesNearAsync(double lat, double lon, double radiusKm, CancellationToken cancellationToken)
     {
@@ -101,6 +106,7 @@ public sealed class NiordClient
             .Select(raw => ParseMessage(raw, lat, lon))
             .Where(n => n is not null && n.DistanceKm is double d && d <= radiusKm)
             .Select(n => n!)
+            .Where(n => !IsTestData(n))
             .OrderBy(n => n.DistanceKm)
             .ToList();
     }

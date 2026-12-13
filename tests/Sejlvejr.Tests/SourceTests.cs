@@ -153,18 +153,24 @@ public class SourceTests
     }
 
     [Fact]
-    public async Task Keeps_only_notices_inside_the_radius_and_falls_back_to_the_older_address()
+    public async Task Keeps_only_real_notices_inside_the_radius_from_the_official_address()
     {
         var fake = new FakeFetcher()
-            .Fail("niord.brs2.dk", 503)
-            .On("nautiskinformation.soefartsstyrelsen.dk", Messages(Far, Cable, Unplaced, Message));
+            .On("nautiskinformation.soefartsstyrelsen.dk", Messages(Far, Cable, Unplaced, Message, TestOnly));
         var client = new NiordClient(fake.Fetch);
         var notices = await client.NoticesNearAsync(Lat, Lon, 15, CancellationToken.None);
         Assert.Equal(new[] { "NW-061-26", "NM-775-26" }, notices.Select(n => n.Id));
+        Assert.StartsWith("https://nautiskinformation.soefartsstyrelsen.dk/rest/public/v1/messages?", fake.Calls[0]);
         Assert.Contains("mainType=NW&mainType=NM", fake.Calls[0]);
+        Assert.Single(fake.Calls);
+    }
 
-        await client.NoticesNearAsync(Lat, Lon, 15, CancellationToken.None);
-        Assert.StartsWith("https://nautiskinformation", fake.Calls[2]);
+    [Fact]
+    public void A_station_further_away_than_the_harbour_limit_is_not_used()
+    {
+        // 06181 is about 9 km from this point and 06180 about 21 km: neither is "at the harbour".
+        Assert.Null(ObservationClient.ParseNearestWind(Json(MetObservations()), 56.09, 12.30, WeatherService.MaxStationKm, Now));
+        Assert.Equal("06181", ObservationClient.ParseNearestWind(Json(MetObservations()), 56.09, 12.30, 20, Now)!.StationId);
     }
 
     [Fact]
